@@ -42,9 +42,9 @@ public class DriveCodeCommon extends LinearOpMode{
 
     public void intake(MecanumDrive drive){
         if(gamepad2.a){
-            drive.intakeOne.setPower(1.0);
-            drive.intakeTwo.setPower(1.0);
-            drive.intakeThree.setPower(1.0);
+            drive.intakeOne.setPower(-1.0);
+            drive.intakeTwo.setPower(-1.0);
+            drive.intakeThree.setPower(-1.0);
         }
         else {
             drive.intakeOne.setPower(0);
@@ -54,7 +54,7 @@ public class DriveCodeCommon extends LinearOpMode{
     }
     public void shooter(MecanumDrive drive){
         if(gamepad2.right_trigger > 0.5){
-            drive.launcherOne.setVelocity(583);
+            drive.launcherOne.setVelocity(5830);//583
         }else{
             drive.launcherOne.setPower(0.0);
         }
