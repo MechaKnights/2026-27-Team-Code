@@ -8,6 +8,10 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
+import org.firstinspires.ftc.teamcode.Prism.Color;
+import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
+import org.firstinspires.ftc.teamcode.Prism.PrismAnimations;
+
 
 @Config
 public class DriveCodeCommon extends LinearOpMode{
@@ -25,6 +29,22 @@ public class DriveCodeCommon extends LinearOpMode{
     public void runOpMode() throws InterruptedException {
     }
 
+    public void LIGHTS(MecanumDrive drive){
+
+        drive.lights.setStripLength(12);   // how many LEDs you have
+        drive.lights.clearAllAnimations();
+
+// Solid color on all LEDs
+        drive.lights.setStripLength(24);          // 4 strips × 6 LEDs
+        PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.BLUE);
+        solid.setBrightness(100);
+        solid.setIndexes(0, 23);           // first LED to last LED
+        drive.lights.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, solid);
+
+        drive.lights.saveCurrentAnimationsToArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_0);
+        drive.lights.setDefaultBootArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_0);
+        drive.lights.enableDefaultBootArtboard(true);
+    }
     public void drives(MecanumDrive drive){
         if (gamepad1.right_bumper) {
             speed = 0.5;

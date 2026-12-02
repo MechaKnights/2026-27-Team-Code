@@ -43,6 +43,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 
+import org.firstinspires.ftc.teamcode.Prism.GoBildaPrismDriver;
+
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.messages.DriveCommandMessage;
@@ -116,6 +118,8 @@ public final class MecanumDrive {
     //public final Servo hood;
 
     //public final RevBlinkinLedDriver blinkin;
+
+    public final GoBildaPrismDriver lights;
 
     public final VoltageSensor voltageSensor;
 
@@ -251,7 +255,6 @@ public final class MecanumDrive {
         launcherOne = hardwareMap.get(DcMotorEx.class,"launcherOne");
         //launcherTwo = hardwareMap.get(DcMotorEx.class, "launcherTwo");
 
-        leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -286,6 +289,9 @@ public final class MecanumDrive {
                 PARAMS.logoFacingDirection, PARAMS.usbFacingDirection));
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
+
+        // goBILDA Prism LED driver: configure as I2C device "goBILDA Prism" named "lights"
+        lights = hardwareMap.get(GoBildaPrismDriver.class, "lights");
 
         localizer = new ThreeDeadWheelLocalizer(hardwareMap, PARAMS.inPerTick, new Pose2d(0, 0, 0));
 
