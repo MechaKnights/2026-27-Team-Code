@@ -12,12 +12,12 @@ public class driveCode extends DriveCodeCommon {
     @Override
     public void runOpMode() {
         waitForStart();
+        MecanumDrive drive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
+        LIGHTS(drive);
         while (opModeIsActive()) {
-            MecanumDrive drive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
             drives(drive);
             intake(drive);
             shooter(drive);
-            //LIGHTS(drive);
         }
     }
 }
