@@ -17,7 +17,7 @@ public class driveCode extends DriveCodeCommon {
             drives(drive);
             intake(drive);
             shooter(drive);
-            LIGHTS(drive);
+            //LIGHTS(drive);
         }
     }
 }

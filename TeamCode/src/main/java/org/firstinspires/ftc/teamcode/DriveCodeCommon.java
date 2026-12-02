@@ -30,12 +30,9 @@ public class DriveCodeCommon extends LinearOpMode{
     }
 
     public void LIGHTS(MecanumDrive drive){
-
-        drive.lights.setStripLength(12);   // how many LEDs you have
         drive.lights.clearAllAnimations();
 
-// Solid color on all LEDs
-        drive.lights.setStripLength(24);          // 4 strips × 6 LEDs
+        drive.lights.setStripLength(24);
         PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.BLUE);
         solid.setBrightness(100);
         solid.setIndexes(0, 23);           // first LED to last LED
@@ -61,10 +58,15 @@ public class DriveCodeCommon extends LinearOpMode{
     }
 
     public void intake(MecanumDrive drive){
-        if(gamepad2.a){
+        if(gamepad2.b){
             drive.intakeOne.setPower(-1.0);
             drive.intakeTwo.setPower(-1.0);
             drive.intakeThree.setPower(-1.0);
+        }
+        else if(gamepad2.a){
+            drive.intakeOne.setPower(0.5);
+            drive.intakeTwo.setPower(0.5);
+            drive.intakeThree.setPower(0.5);
         }
         else {
             drive.intakeOne.setPower(0);
@@ -74,7 +76,7 @@ public class DriveCodeCommon extends LinearOpMode{
     }
     public void shooter(MecanumDrive drive){
         if(gamepad2.right_trigger > 0.5){
-            drive.launcherOne.setVelocity(5830);//583
+            drive.launcherOne.setVelocity(2500);//583
         }else{
             drive.launcherOne.setPower(0.0);
         }
