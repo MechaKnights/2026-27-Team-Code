@@ -23,6 +23,7 @@ public class DriveCodeCommon extends LinearOpMode{
     int GREEN_BLUE_MAX = 70;
 
     double speed = 1.0;
+    boolean turretManual = true;
 
 
     @Override
@@ -58,36 +59,71 @@ public class DriveCodeCommon extends LinearOpMode{
     }
 
     public void intake(MecanumDrive drive){
-        if(gamepad2.b){
-            drive.intakeOne.setPower(-1.0);
+        if(gamepad2.right_trigger_pressed){
             drive.intakeTwo.setPower(-1.0);
+        }
+        else if(gamepad2.x){
+            drive.intakeTwo.setPower(0.5);
+        }
+        else {
+            drive.intakeTwo.setPower(0);
+        }
+        if(gamepad2.y){
+            drive.intakeOne.setPower(-1.0);
             drive.intakeThree.setPower(-1.0);
         }
-        else if(gamepad2.a){
+        else if(gamepad2.x){
             drive.intakeOne.setPower(0.5);
-            drive.intakeTwo.setPower(0.5);
             drive.intakeThree.setPower(0.5);
         }
         else {
             drive.intakeOne.setPower(0);
-            drive.intakeTwo.setPower(0);
             drive.intakeThree.setPower(0);
         }
     }
     public void shooter(MecanumDrive drive){
-        if(gamepad2.right_trigger > 0.5){
-            drive.launcherOne.setVelocity(2500);//583
+        if(gamepad2.left_trigger > 0.5){
+            drive.launcherOne.setVelocity(1800);//583
         }else{
             drive.launcherOne.setPower(0.0);
         }
-        if(gamepad2.dpad_right){
-            drive.turret.setPower(0.25);
+        final int position1   = 0;
+        final int position2  = 134;
+        final int position3 = 269;
+        final int position4 = 403;
+        int presetTarget = -1;
+        if (gamepad2.dpad_up) {
+            presetTarget = position1;
+        } else if (gamepad2.dpad_down) {
+            presetTarget = position3;
+        } else if (gamepad2.dpad_right) {
+            presetTarget = position2;
         } else if (gamepad2.dpad_left) {
-            drive.turret.setPower(-0.25);
+            presetTarget = position4;
         }
-        else {
-            drive.turret.setPower(0);
+
+        if (presetTarget != -1) {
+            // target first, then mode, then power: order matters
+            drive.turret.setTargetPosition(presetTarget);
+            drive.turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            drive.turret.setPower(0.4);
+            turretManual = false;
+        } else if (gamepad2.left_stick_x > 0.5) {
+            drive.turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            drive.turret.setPower(0.3);
+            turretManual = true;
+        } else if (gamepad2.left_stick_x < -0.5) {
+            drive.turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            drive.turret.setPower(-0.3);
+            turretManual = true;
+        } else if (turretManual) {
+            // stick just released: hold where it is
+            drive.turret.setTargetPosition(drive.turret.getCurrentPosition());
+            drive.turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+            drive.turret.setPower(0.4);
+            turretManual = false;
         }
+// no final else: leaving it alone lets it keep moving to the presetx`x`
         /*if (gamepad2.left_bumper){
             drive.hood.setPosition(drive.hood.getPosition() - .1);
         } else if (gamepad2.right_bumper) {

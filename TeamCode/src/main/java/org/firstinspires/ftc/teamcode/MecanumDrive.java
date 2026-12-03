@@ -255,14 +255,17 @@ public final class MecanumDrive {
         launcherOne = hardwareMap.get(DcMotorEx.class,"launcherOne");
         //launcherTwo = hardwareMap.get(DcMotorEx.class, "launcherTwo");
 
-        leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
 
         launcherOne.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         //launcherTwo.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        turret.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         //launcher.setDirection(DcMotorSimple.Direction.REVERSE);
 
