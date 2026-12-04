@@ -84,7 +84,9 @@ public class DriveCodeCommon extends LinearOpMode{
     public void shooter(MecanumDrive drive){
         if(gamepad2.left_trigger > 0.5){
             drive.launcherOne.setVelocity(1800);//583
-        }else{
+        } else if (gamepad2.x) {
+            drive.launcherOne.setVelocity(-500);
+        } else{
             drive.launcherOne.setPower(0.0);
         }
         final int position1   = 0;
