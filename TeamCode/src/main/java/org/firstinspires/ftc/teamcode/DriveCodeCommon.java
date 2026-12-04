@@ -82,17 +82,23 @@ public class DriveCodeCommon extends LinearOpMode{
         }
     }
     public void shooter(MecanumDrive drive){
+        final int position1 = 0;      // up    = front
+        final int position2 = -370;   // right
+        final int position3 = 739;    // down  = back
+        final int position4 = 370;    // left
+        final int variance = 150;
         if(gamepad2.left_trigger > 0.5){
-            drive.launcherOne.setVelocity(1800);//583
+            if (drive.turret.getCurrentPosition()%1479 > (position1 - variance) && drive.turret.getCurrentPosition()%1479 < (position1 + variance)){
+                drive.launcherOne.setVelocity(1900);//583
+            }
+            if ((drive.turret.getCurrentPosition()%1479 > (position2 - variance) && drive.turret.getCurrentPosition()%1479 < (position2 + variance) ) || (drive.turret.getCurrentPosition()%1479 > (position4-variance) && drive.turret.getCurrentPosition()%1479 < (position4+variance))){
+                drive.launcherOne.setVelocity(4000);
+            }
         } else if (gamepad2.x) {
             drive.launcherOne.setVelocity(-500);
         } else{
             drive.launcherOne.setPower(0.0);
         }
-        final int position1   = 0;
-        final int position2  = 134;
-        final int position3 = 269;
-        final int position4 = 403;
         int presetTarget = -1;
         if (gamepad2.dpad_up) {
             presetTarget = position1;
@@ -112,11 +118,11 @@ public class DriveCodeCommon extends LinearOpMode{
             turretManual = false;
         } else if (gamepad2.left_stick_x > 0.5) {
             drive.turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            drive.turret.setPower(0.3);
+            drive.turret.setPower(-0.3);
             turretManual = true;
         } else if (gamepad2.left_stick_x < -0.5) {
             drive.turret.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            drive.turret.setPower(-0.3);
+            drive.turret.setPower(0.3);
             turretManual = true;
         } else if (turretManual) {
             // stick just released: hold where it is
