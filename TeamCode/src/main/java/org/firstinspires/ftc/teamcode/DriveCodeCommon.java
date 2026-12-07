@@ -83,16 +83,16 @@ public class DriveCodeCommon extends LinearOpMode{
     }
     public void shooter(MecanumDrive drive){
         final int position1 = 0;      // up    = front
-        final int position2 = -370;   // right
+        final int position2 = -355;   // right -370
         final int position3 = 739;    // down  = back
-        final int position4 = 370;    // left
+        final int position4 = 355;    // left 370
         final int variance = 150;
         if(gamepad2.left_trigger > 0.5){
             if (drive.turret.getCurrentPosition()%1479 > (position1 - variance) && drive.turret.getCurrentPosition()%1479 < (position1 + variance)){
                 drive.launcherOne.setVelocity(1900);//583
             }
             if ((drive.turret.getCurrentPosition()%1479 > (position2 - variance) && drive.turret.getCurrentPosition()%1479 < (position2 + variance) ) || (drive.turret.getCurrentPosition()%1479 > (position4-variance) && drive.turret.getCurrentPosition()%1479 < (position4+variance))){
-                drive.launcherOne.setVelocity(4000);
+                drive.launcherOne.setVelocity(3200);
             }
         } else if (gamepad2.x) {
             drive.launcherOne.setVelocity(-500);
