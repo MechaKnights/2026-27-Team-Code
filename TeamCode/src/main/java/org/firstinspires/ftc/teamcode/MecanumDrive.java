@@ -113,7 +113,7 @@ public final class MecanumDrive {
             new ProfileAccelConstraint(PARAMS.minProfileAccel, PARAMS.maxProfileAccel);
 
     public final DcMotorEx leftFront, leftBack, rightBack, rightFront;
-    public final DcMotorEx launcherOne,/*launcherTwo,*/ turret;
+    public final DcMotorEx launcherOne, launcherTwo, launcherThree, turret;
     public final CRServo intakeOne, intakeTwo, intakeThree;
     //public final Servo hood;
 
@@ -253,7 +253,8 @@ public final class MecanumDrive {
 
 
         launcherOne = hardwareMap.get(DcMotorEx.class,"launcherOne");
-        //launcherTwo = hardwareMap.get(DcMotorEx.class, "launcherTwo");
+        launcherTwo = hardwareMap.get(DcMotorEx.class, "launcherTwo");
+        launcherThree = hardwareMap.get(DcMotorEx.class, "launcherThree");
 
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);

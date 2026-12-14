@@ -89,7 +89,9 @@ public class DriveCodeCommon extends LinearOpMode{
         final int variance = 150;
         if(gamepad2.left_trigger > 0.5){
             if (drive.turret.getCurrentPosition()%1479 > (position1 - variance) && drive.turret.getCurrentPosition()%1479 < (position1 + variance)){
-                drive.launcherOne.setVelocity(1900);//583
+                drive.launcherOne.setVelocity(900);//583
+                drive.launcherTwo.setVelocity(1900);
+                drive.launcherThree.setVelocity(-1900);
             }
             if ((drive.turret.getCurrentPosition()%1479 > (position2 - variance) && drive.turret.getCurrentPosition()%1479 < (position2 + variance) ) || (drive.turret.getCurrentPosition()%1479 > (position4-variance) && drive.turret.getCurrentPosition()%1479 < (position4+variance))){
                 drive.launcherOne.setVelocity(3200);
